@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Rincian Keuangan Vertikal - WhatsApp Generator</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.9);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --primary: #10b981;
+      --wa-green: #25D366;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --input-bg: rgba(15, 23, 42, 0.7);
+      --input-border: rgba(255, 255, 255, 0.18);
+
+      /* Colors matching table header categories */
+      --cat-pusat: #ef4444;      /* Red */
+      --cat-daerah: #f59e0b;     /* Yellow/Amber */
+      --cat-desa: #22c55e;       /* Green */
+      --cat-kelompok: #0ea5e9;   /* Cyan/Blue */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 16px 40px 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 850px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 30px 10px;
+      }
+
+      .container {
+        gap: 16px;
+      }
+
+      .app-header {
+        gap: 10px;
+        padding-bottom: 12px;
+      }
+
+      .app-header .icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+        border-radius: 12px;
+      }
+
+      .app-header h1 {
+        font-size: 17px;
+      }
+
+      .app-header p {
+        font-size: 11.5px;
+      }
+
+      .card {
+        padding: 14px 14px;
+        border-radius: 14px;
+      }
+
+      .card-title {
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .form-section {
+        padding: 10px 12px;
+      }
+
+      .input-table col.col-value { width: 1%; }
+
+      .input-table td.label-cell {
+        font-size: 12px;
+      }
+
+      .input-table .input-control {
+        width: 85px;
+        padding: 7px 7px;
+        font-size: 12.5px;
+      }
+
+      .input-table td.value-cell.wide .input-control {
+        width: 130px;
+      }
+
+      .input-table .input-total {
+        font-size: 13.5px;
+      }
+
+      .sticky-panel {
+        position: static;
+      }
+
+      .wa-box {
+        font-size: 12px;
+        padding: 14px;
+        max-height: 320px;
+      }
+
+      .btn-group {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      table.compact-table {
+        font-size: 9px;
+      }
+
+      table.compact-table th, table.compact-table td {
+        padding: 4px 4px;
+      }
+    }
+
+    .app-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .app-header .icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(37, 211, 102, 0.15);
+      color: var(--wa-green);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .app-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .app-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    /* VERTICAL FORM LAYOUT */
+    .vertical-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-section {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-header {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-pusat { background: var(--cat-pusat); box-shadow: 0 0 8px var(--cat-pusat); }
+    .dot-daerah { background: var(--cat-daerah); box-shadow: 0 0 8px var(--cat-daerah); }
+    .dot-desa { background: var(--cat-desa); box-shadow: 0 0 8px var(--cat-desa); }
+    .dot-kelompok { background: var(--cat-kelompok); box-shadow: 0 0 8px var(--cat-kelompok); }
+
+    /* INPUT TABLE - stable 2-column layout */
+    .input-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+
+    .input-table col.col-label { width: auto; }
+    .input-table col.col-value { width: 1%; white-space: nowrap; }
+
+    .input-table td {
+      padding: 7px 4px;
+      vertical-align: middle;
+      border-bottom: 1px dashed rgba(255,255,255,0.06);
+    }
+
+    .input-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .input-table td.label-cell {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      padding-right: 8px;
+      overflow-wrap: break-word;
+    }
+
+    .input-table td.label-cell .field-hint {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .input-table td.value-cell {
+      text-align: right;
+      white-space: nowrap;
+      width: 1%;
+    }
+
+    .input-table .input-control {
+      width: 100px;
+      box-sizing: border-box;
+      padding: 8px 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 13px;
+      text-align: right;
+      transition: all 0.2s ease;
+    }
+
+    .input-table td.value-cell.wide .input-control {
+      width: 160px;
+      max-width: none;
+      text-align: left;
+    }
+
+    .input-table .input-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .input-table .input-total {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid var(--primary);
+      color: #34d399;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    select.input-control {
+      cursor: pointer;
+      appearance: auto;
+    }
+
+    select.input-control option {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .input-total {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid var(--primary);
+      color: #34d399;
+      font-size: 14px;
+      font-weight: 800;
+      flex: 0 0 130px !important;
+      width: 130px !important;
+    }
+
+    /* RIGHT PANEL PREVIEW & TABLE */
+    .sticky-panel {
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .wa-box {
+      background: #0b141a;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px;
+      font-family: monospace, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      max-height: 480px;
+      overflow-y: auto;
+      color: #e9edef;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-wa { background: var(--wa-green); color: #052e16; }
+    .btn-wa:hover { background: #1da851; box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3); transform: translateY(-1px); }
+
+    .btn-copy { background: rgba(255, 255, 255, 0.1); color: var(--text-main); border: 1px solid var(--card-border); }
+    .btn-copy:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+
+    /* Compact Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      margin-top: 14px;
+    }
+
+    table.compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table.compact-table th, table.compact-table td {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 6px;
+    }
+
+    .th-p { background: #b91c1c; color: #fff; }
+    .th-d { background: #d97706; color: #fff; }
+    .th-ds { background: #15803d; color: #fff; }
+    .th-k { background: #0284c7; color: #fff; }
+    .th-m { background: #334155; color: #fff; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #042f2e;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <div class="app-header">
+      <div class="icon"><i class="fa-solid fa-align-left"></i></div>
+      <div>
+        <h1>Form Pengisian Buku IR</h1>
+        <p>Isi data secara runtut dari atas ke bawah • Hitung otomatis & buat format WA</p>
+      </div>
+    </div>
+
+    <!-- LEFT PANEL: VERTICAL FORM -->
+    <div class="card">
+      <div class="card-title" style="color: var(--primary);">
+        <i class="fa-solid fa-list-numeric"></i> Pengisian Data (Vertikal)
+      </div>
+
+      <div class="vertical-form">
+
+        <!-- 1. INFORMASI DASAR -->
+        <div class="form-section">
+          <div class="section-header" style="color: #60a5fa;">
+            <i class="fa-solid fa-user"></i> INFORMASI UTAMA
+          </div>
+          
+          <table class="input-table">
+            <colgroup><col class="col-label"><col class="col-value"></colgroup>
+            <tbody>
+              <tr>
+                <td class="label-cell"><label for="inputBulan">BULAN</label></td>
+                <td class="value-cell wide">
+                  <select id="inputBulan" class="input-control" onchange="calculateAndUpdate()">
+                    <option value="Januari">Januari</option>
+                    <option value="Februari">Februari</option>
+                    <option value="Maret">Maret</option>
+                    <option value="April">April</option>
+                    <option value="Mei">Mei</option>
+                    <option value="Juni">Juni</option>
+                    <option value="Juli" selected>Juli</option>
+                    <option value="Agustus">Agustus</option>
+                    <option value="September">September</option>
+                    <option value="Oktober">Oktober</option>
+                    <option value="November">November</option>
+                    <option value="Desember">Desember</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="inputNama">NAMA LENGKAP</label></td>
+                <td class="value-cell wide">
+                  <input type="text" id="inputNama" class="input-control" value="" placeholder="Nama Pembayar / Muzakki" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="inputKeterangan">KETERANGAN<span class="field-hint">Metode Pembayaran</span></label></td>
+                <td class="value-cell wide">
+                  <select id="inputKeterangan" class="input-control" onchange="calculateAndUpdate()">
+                    <option value="TRANSFER" selected>TRANSFER (TRF)</option>
+                    <option value="CASH">CASH (TUNAI)</option>
+                    <option value="QRIS">QRIS</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. KATEGORI PUSAT -->
+        <div class="form-section">
+          <div class="section-header" style="color: #f87171;">
+            <span class="badge-dot dot-pusat"></span> PUSAT
+          </div>
+
+          <table class="input-table">
+            <colgroup><col class="col-label"><col class="col-value"></colgroup>
+            <tbody>
+              <tr>
+                <td class="label-cell"><label for="ir">IR<span class="field-hint">Pusat</span></label></td>
+                <td class="value-cell">
+                  <input type="number" id="ir" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. KATEGORI DAERAH -->
+        <div class="form-section">
+          <div class="section-header" style="color: #fbbf24;">
+            <span class="badge-dot dot-daerah"></span> DAERAH
+          </div>
+
+          <table class="input-table">
+            <colgroup><col class="col-label"><col class="col-value"></colgroup>
+            <tbody>
+              <tr>
+                <td class="label-cell"><label for="siarSiar">SIAR-SIAR<span class="field-hint">1/3 dari IR</span></label></td>
+                <td class="value-cell">
+                  <input type="number" id="siarSiar" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="sekPpm">SEKOLAH/PPM</label></td>
+                <td class="value-cell">
+                  <input type="number" id="sekPpm" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="pembelianTanahSb">PEMBELIAN RUMAH & TANAH SB</label></td>
+                <td class="value-cell">
+                  <input type="number" id="pembelianTanahSb" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. KATEGORI DESA -->
+        <div class="form-section">
+          <div class="section-header" style="color: #4ade80;">
+            <span class="badge-dot dot-desa"></span> DESA
+          </div>
+
+          <table class="input-table">
+            <colgroup><col class="col-label"><col class="col-value"></colgroup>
+            <tbody>
+              <tr>
+                <td class="label-cell"><label for="shodaqohDesa">SHODAQOH DESA<span class="field-hint">min 1/2 dari Siar-Siar</span></label></td>
+                <td class="value-cell">
+                  <input type="number" id="shodaqohDesa" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="bataMerah">BATA MERAH</label></td>
+                <td class="value-cell">
+                  <input type="number" id="bataMerah" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="ckmTanuDpr">CKM/TAMU/DAPUR</label></td>
+                <td class="value-cell">
+                  <input type="number" id="ckmTanuDpr" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="kesehatan">KESEHATAN</label></td>
+                <td class="value-cell">
+                  <input type="number" id="kesehatan" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5. KATEGORI KELOMPOK -->
+        <div class="form-section">
+          <div class="section-header" style="color: #38bdf8;">
+            <span class="badge-dot dot-kelompok"></span> KELOMPOK
+          </div>
+
+          <table class="input-table">
+            <colgroup><col class="col-label"><col class="col-value"></colgroup>
+            <tbody>
+              <tr>
+                <td class="label-cell"><label for="shodaqohKelompok">SHODAQOH KELOMPOK<span class="field-hint">min 1/2 dari Siar-Siar</span></label></td>
+                <td class="value-cell">
+                  <input type="number" id="shodaqohKelompok" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="kesjMt">KESEJAHTERAAN MT</label></td>
+                <td class="value-cell">
+                  <input type="number" id="kesjMt" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="dhuafa">DHUAFA</label></td>
+                <td class="value-cell">
+                  <input type="number" id="dhuafa" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="kotak">KOTAK</label></td>
+                <td class="value-cell">
+                  <input type="number" id="kotak" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="aghnia">AGHNIA<span class="field-hint">min 25.000 bagi Aghnia</span></label></td>
+                <td class="value-cell">
+                  <input type="number" id="aghnia" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+              <tr>
+                <td class="label-cell"><label for="tabQurban">TABUNGAN QURBAN</label></td>
+                <td class="value-cell">
+                  <input type="number" id="tabQurban" class="input-control" value="" placeholder="0" oninput="calculateAndUpdate()" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6. TOTAL HASIL AKHIR -->
+        <div class="form-section" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); padding: 10px 14px;">
+          <table class="input-table">
+            <colgroup><col class="col-label"><col class="col-value"></colgroup>
+            <tbody>
+              <tr>
+                <td class="label-cell"><label style="color: #34d399; font-size: 13px; font-weight: 800;">💰 TOTAL PENJUMLAHAN</label></td>
+                <td class="value-cell">
+                  <input type="text" id="totalJumlah" class="input-control input-total" readonly value="Rp 0" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: LIVE PREVIEW & TABLE -->
+    <div class="sticky-panel">
+      
+      <!-- WA Preview -->
+      <div class="card">
+        <div class="card-title" style="color: var(--wa-green);">
+          <i class="fa-brands fa-whatsapp"></i> Hasil Teks Format WhatsApp
+        </div>
+
+        <div class="wa-box" id="waPreviewText">
+          <!-- Text auto populated -->
+        </div>
+
+        <div class="btn-group" style="margin-top: 16px;">
+          <button class="btn btn-copy" onclick="copyWaText()">
+            <i class="fa-regular fa-copy"></i> Salin Teks
+          </button>
+          <button class="btn btn-wa" onclick="sendWhatsApp()">
+            <i class="fa-brands fa-whatsapp"></i> Kirim Ke WA
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-check"></i> Teks format WhatsApp berhasil disalin!
+  </div>
+
+  <script>
+    function fmt(val) {
+      const n = parseFloat(val) || 0;
+      return n.toLocaleString('id-ID');
+    }
+
+    function getVal(id) {
+      return parseFloat(document.getElementById(id).value) || 0;
+    }
+
+    function calculateAndUpdate() {
+      const no = document.getElementById('inputBulan').value || 'Januari';
+      const nama = document.getElementById('inputNama').value || '-';
+      const ketSelect = document.getElementById('inputKeterangan');
+      const ket = ketSelect.value;
+      const ketTextShort = ket === 'TRANSFER' ? 'TRF' : ket;
+
+      const ir = getVal('ir');
+      const siarSiar = getVal('siarSiar');
+      const sekPpm = getVal('sekPpm');
+      const tanahSb = getVal('pembelianTanahSb');
+
+      const shodaqohDesa = getVal('shodaqohDesa');
+      const bataMerah = getVal('bataMerah');
+      const ckmTanuDpr = getVal('ckmTanuDpr');
+      const kesehatan = getVal('kesehatan');
+
+      const shodaqohKelompok = getVal('shodaqohKelompok');
+      const kesjMt = getVal('kesjMt');
+      const dhuafa = getVal('dhuafa');
+      const kotak = getVal('kotak');
+      const aghnia = getVal('aghnia');
+      const tabQurban = getVal('tabQurban');
+
+      const total = ir + siarSiar + sekPpm + tanahSb + shodaqohDesa + bataMerah + ckmTanuDpr + kesehatan + shodaqohKelompok + kesjMt + dhuafa + kotak + aghnia + tabQurban;
+
+      document.getElementById('totalJumlah').value = 'Rp ' + fmt(total);
+
+
+      // Build WA Format Text
+      let waText = `*📋 LAPORAN RINCIAN KEUANGAN*\n`;
+      waText += `-----------------------------------\n`;
+      waText += `*BULAN:* ${no}\n`;
+      waText += `*NAMA:* ${nama.toUpperCase()}\n`;
+      waText += `-----------------------------------\n\n`;
+
+      waText += `🔴 *PUSAT*\n`;
+      waText += `• IR: Rp ${fmt(ir)}\n\n`;
+
+      waText += `🟡 *DAERAH*\n`;
+      waText += `• Siar-Siar: Rp ${fmt(siarSiar)}\n`;
+      waText += `• Sekolah/PPM: Rp ${fmt(sekPpm)}\n`;
+      if (tanahSb > 0) waText += `• Pembelian Rumah & Tanah SB: Rp ${fmt(tanahSb)}\n`;
+
+      waText += `\n🟢 *DESA*\n`;
+      waText += `• Shodaqoh: Rp ${fmt(shodaqohDesa)}\n`;
+      waText += `• Bata Merah: Rp ${fmt(bataMerah)}\n`;
+      waText += `• CKM/Tamu/Dapur: Rp ${fmt(ckmTanuDpr)}\n`;
+      waText += `• Kesehatan: Rp ${fmt(kesehatan)}\n\n`;
+
+      waText += `🔵 *KELOMPOK*\n`;
+      waText += `• Shodaqoh: Rp ${fmt(shodaqohKelompok)}\n`;
+      waText += `• Kesejahteraan MT: Rp ${fmt(kesjMt)}\n`;
+      waText += `• Dhuafa: Rp ${fmt(dhuafa)}\n`;
+      waText += `• Kotak: Rp ${fmt(kotak)}\n`;
+      waText += `• Aghnia: Rp ${fmt(aghnia)}\n`;
+      if (tabQurban > 0) waText += `• Tabungan Qurban: Rp ${fmt(tabQurban)}\n`;
+
+      waText += `\n-----------------------------------\n`;
+      waText += `💰 *JUMLAH TOTAL:* *Rp ${fmt(total)}*\n`;
+      waText += `📝 *KETERANGAN:* *${ketTextShort}*\n`;
+      waText += `-----------------------------------`;
+
+      document.getElementById('waPreviewText').innerText = waText;
+    }
+
+    function sendWhatsApp() {
+      const text = document.getElementById('waPreviewText').innerText;
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function copyWaText() {
+      const text = document.getElementById('waPreviewText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      });
+    }
+
+    // Run on load
+    calculateAndUpdate();
+  </script>
+</body>
+</html>
